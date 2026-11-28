@@ -1,0 +1,78 @@
+dataset,sample,patient,description,enrichment,disease_stage,grade,age,sex,treatment
+GSE135337,GSM4006644_BC1,BC1,bladder cancer,,Ta,,67,male,
+GSE135337,GSM4006645_BC2,BC2,bladder cancer,,T1,,67,male,
+GSE135337,GSM4006646_BC3,BC3,bladder cancer,,T1,,38,male,
+GSE135337,GSM4006647_BC4,BC4,bladder cancer,,T2,,80,male,
+GSE135337,GSM4006648_BC5,BC5,bladder cancer,,T3,,81,male,
+GSE135337,GSM4751267_BC6,BC6,bladder cancer,,pTa,,58,male,
+GSE135337,GSM4751268_BC7,BC7,bladder cancer,,pTa,,66,male,
+GSE135337,GSM5329919_BCN,BCN,paracancerous tissue,,pT2,,80,male,
+GSE145281,GSE145281_Tumor1,donor1,renal tumour,,,,,male,
+GSE145281,GSE145281_Tumor2,donor2,renal tumour,,,,,female,
+GSE145281,GSE145281_Tumor3,donor3,renal tumour,,,,,male,
+GSE145281,GSE145281_Tumor4,donor4,renal tumour,,,,,male,
+GSE149652,GSM4506643,Anti-PD-L1_A,bladder cancer,sorted CD4+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506644,Anti-PD-L1_A,bladder cancer,sorted CD8+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506645,Anti-PD-L1_B,bladder cancer,sorted CD4+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506646,Anti-PD-L1_B,normal tissue,sorted CD4+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506647,Anti-PD-L1_B,bladder cancer,sorted CD8+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506648,Anti-PD-L1_C,bladder cancer,sorted CD4+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506649,Anti-PD-L1_C,normal tissue,sorted CD4+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506650,Anti-PD-L1_C,bladder cancer,sorted CD8+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506651,Anti-PD-L1_D,bladder cancer,sorted CD4+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506652,Anti-PD-L1_D,normal tissue,sorted CD4+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506653,Anti-PD-L1_D,bladder cancer,sorted CD8+ T cells,,,,,anti-PD-L1 (atezolizumab)
+GSE149652,GSM4506654,Chemo,bladder cancer,sorted CD4+ T cells,,,,,chemotherapy
+GSE149652,GSM4506655,Chemo,normal tissue,sorted CD4+ T cells,,,,,chemotherapy
+GSE149652,GSM4506656,Chemo,bladder cancer,sorted CD8+ T cells,,,,,chemotherapy
+GSE149652,GSM4506657,Chemo,normal tissue,sorted CD8+ T cells,,,,,chemotherapy
+GSE149652,GSM4506658,Untreated_A,bladder cancer,sorted CD4+ T cells,,,,,no systemic therapy
+GSE149652,GSM4506659,Untreated_A,normal tissue,sorted CD4+ T cells,,,,,no systemic therapy
+GSE149652,GSM4506660,Untreated_A,bladder cancer,sorted CD8+ T cells,,,,,no systemic therapy
+GSE149652,GSM4506661,Untreated_B,bladder cancer,sorted CD4+ T cells,,,,,no systemic therapy
+GSE149652,GSM4506662,Untreated_B,normal tissue,sorted CD4+ T cells,,,,,no systemic therapy
+GSE149652,GSM4506663,Untreated_B,bladder cancer,sorted CD8+ T cells,,,,,no systemic therapy
+GSE149652,GSM4506664,Untreated_B,normal tissue,sorted CD8+ T cells,,,,,no systemic therapy
+GSE190888,GSM5733425_LHBC0803,P1,bladder cancer,,,high,58,male,
+GSE190888,GSM5733426_LHBC0911,P1,relapsed bladder cancer,,,high,58,male,
+GSE190888,GSM5733427_LHBC0917,P2,bladder cancer,,,low,28,male,
+GSE190888,GSM5733428_LH0826,P3,cystitis glandularis,,,,39,male,
+GSE222315,GSM6919778_p1_BCa,p1,bladder cancer,,T1N1M0,,57,male,
+GSE222315,GSM6919779_p2_NAT,p2,normal adjacent tissue,,T1N0M0,,69,female,
+GSE222315,GSM6919780_p2_BCa,p2,bladder cancer,,T1N0M0,,69,female,
+GSE222315,GSM6919781_p3_NAT,p3,normal adjacent tissue,,T1N1M0,,65,male,
+GSE222315,GSM6919782_p3_BCa,p3,bladder cancer,,T1N1M0,,65,male,
+GSE222315,GSM6919783_p4_NAT,p4,normal adjacent tissue,,T1N0M0,,60,male,
+GSE222315,GSM6919784_p4_BCa,p4,bladder cancer,,T1N0M0,,60,male,
+GSE222315,GSM6919785_p5_NAT,p5,normal adjacent tissue,,T1N1M0,,74,male,
+GSE222315,GSM6919786_p5_BCa,p5,bladder cancer,,T1N1M0,,74,male,
+GSE222315,GSM7898117_p6_BCa,p6,bladder cancer,,T1N1M0,,62,male,
+GSE222315,GSM7898118_p7_BCa,p7,bladder cancer,,T1N0M0,,62,male,
+GSE222315,GSM7898119_p8_BCa,p8,bladder cancer,,T1N0M0,,64,female,
+GSE222315,GSM7898120_p9_BCa,p9,bladder cancer,,T1N0M0,,68,female,
+dryad,LymphNode05,P05,lymph node,,"NMIBC, pT1N0M0",high,74,male,treatment-naive
+dryad,LymphNode06,P06,lymph node,,"NMIBC, pT1N0M0",high,57,male,treatment-naive
+dryad,LymphNode09,P09,lymph node,,"NMIBC, pT1N0M0",low,70,female,treatment-naive
+dryad,Normal05,P05,normal adjacent tissue,,"NMIBC, pT1N0M0",high,74,male,treatment-naive
+dryad,Normal06,P06,normal adjacent tissue,,"NMIBC, pT1N0M0",high,57,male,treatment-naive
+dryad,Normal08,P08,normal adjacent tissue,,,,63,male,treatment-naive
+dryad,Normal09,P09,normal adjacent tissue,,"NMIBC, pT1N0M0",low,70,female,treatment-naive
+dryad,Normal10,P10,normal adjacent tissue,,,,35,female,treatment-naive
+dryad,Normal11,P11,normal adjacent tissue,,,,48,male,treatment-naive
+dryad,Normal12,P12,normal adjacent tissue,,,,37,male,treatment-naive
+dryad,Normal2,P02,normal adjacent tissue,,"MIBC, pT2bN0M0",high,63,male,treatment-naive
+dryad,Normal3,P03,normal adjacent tissue,,"MIBC, pT2aN0M0",high,64,male,treatment-naive
+dryad,PBMC01,P01,PBMC,,"MIBC, pT2aN0M0",low,66,male,treatment-naive
+dryad,PBMC02,P02,PBMC,,"MIBC, pT2bN0M0",high,63,male,treatment-naive
+dryad,PBMC03,P03,PBMC,,"MIBC, pT2aN0M0",high,64,male,treatment-naive
+dryad,PBMC05,P05,PBMC,,"NMIBC, pT1N0M0",high,74,male,treatment-naive
+dryad,Tumor01,P01,bladder cancer,,"MIBC, pT2aN0M0",low,66,male,treatment-naive
+dryad,Tumor02_site1,P02,bladder cancer,,"MIBC, pT2bN0M0",high,63,male,treatment-naive
+dryad,Tumor02_site2,P02,bladder cancer,,"MIBC, pT2bN0M0",high,63,male,treatment-naive
+dryad,Tumor03_site1,P03,bladder cancer,,"MIBC, pT2aN0M0",high,64,male,treatment-naive
+dryad,Tumor03_site2,P03,bladder cancer,,"MIBC, pT2aN0M0",high,64,male,treatment-naive
+dryad,Tumor04,P04,bladder cancer,,"MIBC, pT2aN0M0",high,54,male,treatment-naive
+dryad,Tumor05,P05,bladder cancer,,"NMIBC, pT1N0M0",high,74,male,treatment-naive
+dryad,Tumor06,P06,bladder cancer,,"NMIBC, pT1N0M0",high,57,male,treatment-naive
+dryad,Tumor07,P07,bladder cancer,,"MIBC, pT3aN1M0",high,51,male,treatment-naive
+dryad,Tumor09,P09,bladder cancer,,"NMIBC, pT1N0M0",low,70,female,treatment-naive
