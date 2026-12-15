@@ -235,17 +235,6 @@ The results go next to the config, in `<results>/cell2location/`. Open `<results
 
 The main results are `<section>_abundance_q05.csv` (a conservative estimate of the cells of each type per spot) and `<section>_abundance_mean.csv`. Most published cell2location analyses report the **q05** abundances: a type that is only "maybe" present reads near 0. The `figures/` folder has a map per cell type.
 
-### What to expect (Visium)
-
-The test used synthetic spots: about 8 held-out scRNA-seq cells each, in three zones with different mixes. With a small test reference and only 4,000 epochs:
-- Estimated cells per spot correlated with the true counts at 0.91 for epithelial and 0.87 for T cells, down to 0.62–0.65 for NK and myeloid cells.
-- Proportions were off by 5 percentage points on average.
-- Total cells per spot was overestimated (11 vs 8), which is common for cell2location. Rely on the relative amounts more than the absolute cell numbers.
-
-Real sections add platform differences between scRNA-seq and Visium, so expect somewhat less.
-
-**Not covered:** **Visium HD** (e.g. GSE318916) needs binned input and isn't handled by these scripts yet.
-
 ---
 
 ## Step 3. Xenium: RCTD (Xenium only)
@@ -318,17 +307,6 @@ Xenium cells in this project are sparse: DUTRENEO has a median of 6–81 transcr
 | `counts_MIN` | 5 | 10 | ... nor cells with fewer counts in the genes RCTD uses |
 | `UMI_min_sigma` | 100 | 300 | cells used to fit RCTD's noise model; lowered automatically to the sample's 90th percentile if few cells reach it |
 
-### What to expect (Xenium)
-
-On synthetic Xenium cells (377-gene panel, median 16 transcripts per cell), RCTD labelled 97% of the cells above the 10-transcript floor, and 91% of those correctly. Results came from a small test reference and no real platform differences, so real data will do somewhat worse:
-
-- **T and NK cells** are mixed up most often (85% and 80% correct): there are few genes to separate them.
-- **Doublets are hard to see in very sparse cells.** In the test, most cells with spillover were still called singlets, though usually with the right main type (72%).
-- **Low-depth samples** (DUTRENEO DU17, DU18, DU20, DU23) will have more `Unassigned` and `Not scored` cells.
-- **The reference has broad types only:** Epithelial, T, NK, B, Plasma, Myeloid, Mast, Fibroblasts, Smooth muscle, Endothelial. A gene panel can't separate malignant from normal epithelium or most T-cell states.
-
-**A real-data check:** GSE345644 comes with the authors' own cell labels (`cells_barcodes_labels.csv.gz`). Comparing RCTD's labels with them is the best accuracy check available.
-
 ---
 
 ## Step 4. Check and share your results
@@ -337,10 +315,8 @@ Before sharing, check:
 
 - Every sample ran. Visium: there's no `failures.csv` in `<results>/cell2location/`. Xenium: the run didn't end with "N sample(s) failed", and every sample has a row in `<results>/rctd_summary.csv` (errors are in `rctd_log.txt` in the same folder).
 - Visium: `training_levelled_off` is `True` for every section (Step 2d).
-- The cell-type maps look like tissue, not noise.
-- The `reference_md5` column is the same for everyone (it's in both summary files). That shows you used the shared reference.
 
-Then put these on the shared drive (not on GitHub), in a folder named after your dataset:
+Then put these on the shared drive (not on GitHub), in a folder in `Bladder cancer shared project folder\step3 annotation\data` named after your dataset:
 
 | | Visium | Xenium |
 | --- | --- | --- |
@@ -349,7 +325,7 @@ Then put these on the shared drive (not on GitHub), in a folder named after your
 | Plots | `_training_progress.png`, `figures/` | `01_cell_type_maps.png`, `02_cell_types.png` |
 | QC record | `qc_output/samplesheet.csv`, `log.txt` | `qc_output/samplesheet.csv`, `log.txt` |
 
-**Never commit data or results to GitHub.** If you keep data inside a clone of the repository, keep it under `datasets/`, which git ignores, and if `git status` lists data files, don't commit; ask first.
+**Never commit data or results to GitHub.** If you keep data inside a clone of the repository, keep it under `datasets/` or any folder that starts with `_`, which git ignores, and if `git status` lists data files, don't commit
 
 ---
 
@@ -377,7 +353,7 @@ QC settings are explained in [`../1_qc_explorer/README.md`](../1_qc_explorer/REA
 
 ---
 
-## The reference (maintainer only)
+## The reference 
 
 Built from `2_scRNA_merging/_merged_scRNA/scRNA_merged_harmony.h5ad`: 321,394 cells from 71 samples and 6 datasets, with raw counts. Run in the `cell2loc` environment, from `3_spatial_annotation/reference/`:
 
@@ -385,9 +361,6 @@ Built from `2_scRNA_merging/_merged_scRNA/scRNA_merged_harmony.h5ad`: 321,394 ce
 python build_reference.py          # ~42 min on a laptop GPU (RTX 3050 Ti); writes the shared files and the cell2location signatures
 Rscript build_rctd_reference.R     # a few minutes; writes bladder_reference_v1_rctd.rds
 ```
-
-The outputs go to `2_scRNA_merging/_merged_scRNA/spatial_reference_v1/`, which git ignores. Copy the four files listed under [Check you have everything](#check-you-have-everything) to the shared drive.
-
 How it's made, and why:
 
 - **Labels:** `cell_type` (10 broad types; `Unresolved` left out).
@@ -402,4 +375,3 @@ How it's made, and why:
   - It trains for 250 epochs. `reference_training_progress.png` shows whether that was enough.
 - **Gene names:** signatures and the RCTD reference use gene symbols. `reference_genes.csv` lists other names (older symbols, Ensembl IDs), so genes named differently in a spatial dataset still match.
 
-`reference_summary.csv` (and `rctd_reference_summary.csv`) record every setting, the number of cells and genes at each step, training results, and the MD5 checksum of the outputs. Each team member's `summary.csv` also records the MD5 of the reference they used, so mismatched references show up.
