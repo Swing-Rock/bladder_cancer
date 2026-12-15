@@ -161,7 +161,7 @@ Rscript annotate_merged.R
 
 The earlier labels were made sample by sample. This step labels the merged object at **cluster level**, so the same rules apply to every dataset.
 
-1. **Clusters.** Louvain clustering on the Harmony dimensions (resolution 0.5, `ANNOT_RESOLUTION` to change) gives 30 clusters.
+1. **Clusters.** Louvain clustering on the Harmony dimensions (resolution 0.5, `ANNOT_RESOLUTION` to change) gives 33 clusters.
 2. **Per-cell marker scores.** These use the lab's marker list from `1_qc_explorer/R_scripts/annotation/annotate_cells.R`, scored the same way as there. An **Erythroid** type (HBB, HBA1/2, HBD, ALAS2, GYPA) is added, because the lab list has no red-cell type.
 3. **Per-cluster labels from two methods:**
    - the marker type the cluster expresses most;
@@ -182,11 +182,11 @@ Writes to `_merged_scRNA/annotation/`:
 - Plots `01`–`07`: clusters, earlier vs new labels on the UMAP and as a heatmap, agreement per sample, marker dot plot, composition per dataset, and how each cluster was labelled.
 
 **Result:** 9 cell types.
-- 22 clusters agree.
-- 5 are marker-only: plasma, mast, smooth muscle and one fibroblast cluster, which HPCA can't name.
-- 3 disagree.
+- 24 clusters agree.
+- 5 are marker-only: two plasma clusters (12, 27), mast (15), smooth muscle (8) and one fibroblast cluster (26), which HPCA can't name.
+- 4 disagree: clusters 1 and 22 (T cells by markers, NK by SingleR) and clusters 3 and 19 (Fibroblasts by markers, smooth muscle by SingleR).
 
-84.8% of cells keep their earlier lineage. The main changes are explained by known gaps in the earlier labels:
+84.9% of cells keep their earlier lineage. The main changes are explained by known gaps in the earlier labels:
 - Smooth muscle → Fibroblasts (dryad normal samples);
 - HPCA's "CMP" → Mast cells;
 - B → Plasma cells;
@@ -204,15 +204,15 @@ Rscript refine_tnk_plasma.R
 
 Run it **after** `annotate_merged.R`; re-running `annotate_merged.R` resets `cell_type`. Re-running this script is safe, because it always starts from `cell_type_cluster`.
 
-**Plasma clusters.** GSE149652 measured no antibody or TCR genes. About 580 of its cells with few detected genes landed in plasma clusters 13 and 22 anyway, and most of them have no plasma-gene counts. Every cell in a plasma cluster with no count for MZB1, JCHAIN, TNFRSF17 or an antibody constant gene is taken out:
-- **with** T/NK gene counts → joins the T/NK re-clustering (504 cells, 461 of them from GSE149652);
-- **without** → `Unresolved` (209 cells).
+**Plasma clusters.** GSE149652 measured no antibody or TCR genes. About 1,550 of its cells with few detected genes landed in plasma cluster 12 anyway, and nearly all of them have no plasma-gene counts. Every cell in a plasma cluster with no count for MZB1, JCHAIN, TNFRSF17 or an antibody constant gene is taken out:
+- **with** T/NK gene counts → joins the T/NK re-clustering (1,571 cells: 1,399 from GSE149652, 92 from GSE222315, 80 from dryad);
+- **without** → `Unresolved` (227 cells).
 
-**T/NK cells.** The 103,319 T/NK cells are re-clustered on their own:
+**T/NK cells.** The 103,150 T/NK cells are re-clustered on their own:
 - variable genes picked within these cells only (no mito, ribosomal, TCR, antibody or haemoglobin genes);
 - PCA, Harmony per patient, Louvain (`TNK_RESOLUTION`, default 0.6), UMAP.
 
-This gives 18 sub-clusters, each labelled from signature scores:
+This gives 17 sub-clusters, each labelled from signature scores:
 
 | Question | Rule |
 | --- | --- |
@@ -234,37 +234,37 @@ Writes to `_merged_scRNA/annotation/tnk_subclusters/`:
 - `tnk_embeddings.rds`: PCA, Harmony and UMAP of the subset;
 - plots `01`–`06`: sub-clusters, overview UMAP, **marker dot plot (check the labels here)**, T vs NK scores, subtypes per dataset, earlier vs new.
 
-**Result:** T/NK agreement with the earlier labels rises from 91.1% to 93.5%. Step 4 labelled every T/NK cluster as T cells. The sub-clustering finds **2,458 NK cells**: sub-clusters 12 (CD56bright-like: XCL1, KLRC1) and 17 (CD56dim). Without the PBMC samples there are far fewer CD56dim NK cells than before.
+**Result:** T/NK agreement with the earlier labels rises from 90.1% to 94.8%. Step 4 labelled every T/NK cluster as T cells. The sub-clustering finds **4,610 NK cells** (4,606 from T clusters, 4 from plasma clusters): sub-cluster 12 (CD56bright-like: XCL1, KLRC1) and sub-clusters 10 and 16 (CD56dim). Sub-cluster 10 is a near-tie between T and NK, settled by SingleR (see open issues). The plasma clean-up sends 1,567 cells to T cells, 4 to NK cells and 227 to `Unresolved`.
 
 | T/NK subtype | Cells | Sub-clusters |
 | --- | ---: | --- |
-| CD4 naive/CM | 26,210 | 0, 5, 14 |
-| CD8 GZMK+ memory | 24,274 | 3, 4, 11, 15 |
-| CD8 tissue-resident + exhausted | 17,303 | 1, 8 |
-| CD4 Treg | 13,761 | 2, 16 |
-| CD4 exhausted | 5,706 | 6 |
-| MAIT/innate-like T | 5,095 | 7 |
-| CD8 cytotoxic | 3,185 | 9 (T/NK mix, see open issues) |
-| CD4 MAIT/innate-like + tissue-resident | 3,156 | 10 |
-| CD8 proliferating | 2,171 | 13 |
-| NK CD56bright | 2,314 | 12 |
-| NK CD56dim | 144 | 17 |
+| CD4 naive/CM | 23,462 | 0, 13 |
+| CD4 Treg | 17,923 | 3, 5 |
+| CD8 tissue-resident | 13,677 | 1 |
+| CD8 GZMK+ memory | 13,503 | 4, 9, 14, 15 |
+| CD8 cytotoxic + GZMK+ memory | 13,082 | 2 |
+| CD4 exhausted | 6,130 | 6 |
+| MAIT/innate-like T | 4,728 | 7 |
+| CD4 tissue-resident | 3,790 | 8 |
+| NK CD56dim | 2,434 | 10, 16 |
+| CD8 proliferating | 2,245 | 11 |
+| NK CD56bright | 2,176 | 12 |
 
-Final cell types (whole object):
+Final cell types (whole object, 321,394 cells):
 
 | cell_type | Cells |
 | --- | ---: |
-| Epithelial | 103,240 |
-| T cells | 100,861 |
-| Myeloid | 32,645 |
-| Fibroblasts | 30,948 |
-| B cells | 17,931 |
-| Smooth muscle | 10,923 |
-| Endothelial | 9,495 |
-| Plasma cells | 5,533 |
-| Mast cells | 3,486 |
-| NK cells | 2,458 |
-| Unresolved | 209 |
+| Epithelial | 107,105 |
+| T cells | 98,540 |
+| Myeloid | 31,750 |
+| Fibroblasts | 31,016 |
+| B cells | 18,758 |
+| Smooth muscle | 11,109 |
+| Endothelial | 9,617 |
+| Plasma cells | 5,164 |
+| NK cells | 4,610 |
+| Mast cells | 3,498 |
+| Unresolved | 227 |
 
 ## Step 6: export to .h5ad — `export_h5ad.R` (+ `export_h5ad_finish.py`)
 
@@ -318,14 +318,9 @@ Rscript export_h5ad.R
 
 ## Open issues
 
-- **Mixed T/NK sub-cluster.** Sub-cluster 9 (3,185 cells, "CD8 cytotoxic") is a T/NK mix, outside GSE149652:
-  - about 750 cells look like NK (CD3⁻, KLRF1/TYROBP/FCER1G⁺);
-  - about 430 look like T (CD3⁺, NK genes absent);
-  - the rest express both.
-
-  Its FCGR3A⁺ GZMB/PRF1/FGFBP2⁺ profile fits CD56dim NK cells mixed with CD8 TEMRA-like cells. The T/NK subtype names are marker-based, so check them against `03_tnk_marker_dotplot.png` before relying on fine subtypes. "MAIT/innate-like" in sub-clusters 7 and 10 rests mostly on KLRB1. For sub-cluster 10 (CD4), "KLRB1⁺ CD4 memory" is probably the better name.
+- **Borderline T/NK sub-cluster.** Sub-cluster 10 (2,287 cells, mostly dryad) scores almost equally on the T core (0.28) and the NK core (0.26). SingleR calls it NK, so it's labelled "NK CD56dim", and it supplies about half of the NK cells. Its strong cytotoxic and CD56dim scores fit CD56dim NK cells, probably mixed with CD8 TEMRA-like T cells. The T/NK subtype names are marker-based, so check them against `03_tnk_marker_dotplot.png` before relying on fine subtypes. "MAIT/innate-like" in sub-cluster 7 rests mostly on KLRB1.
 - **Flagged clusters in step 4.** These are worth a manual look:
-  - clusters 3 and 21: Fibroblasts by markers vs smooth muscle by SingleR;
-  - cluster 23: 868 cells, T by markers vs NK by SingleR; step 5 re-labels these cells;
-  - cluster 19: 2,234 weak myeloid cells, where only 34% share one earlier label.
+  - clusters 3 (28,908 cells) and 19 (1,669 cells): Fibroblasts by markers vs smooth muscle by SingleR. Only 35% of cluster 19's cells share one earlier label;
+  - clusters 1 (51,043 cells) and 22 (855 cells): T by markers vs NK by SingleR; step 5 re-labels these cells;
+  - cluster 23: 800 myeloid cells, where only 46% share one earlier label.
 - **Malignant cells.** They haven't been re-called on the merged object yet.

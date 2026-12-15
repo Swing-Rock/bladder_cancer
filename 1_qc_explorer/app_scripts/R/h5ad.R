@@ -173,16 +173,23 @@ h5_has <- function(node, p) {
   TRUE
 }
 
-# The libraries (sections) in uns['spatial'] of an .h5ad, or character(0)
-h5ad_visium_libraries <- function(path) {
-  if (!length(path) || !grepl("\\.h5ad$", path, ignore.case = TRUE) || !file.exists(path) ||
-      !requireNamespace("hdf5r", quietly = TRUE)) return(character(0))
+# The libraries (sections) in uns['spatial'] of an .h5ad, or character(0).
+# strict = TRUE (a file the user picked): say why it can't be read instead of returning character(0)
+h5ad_visium_libraries <- function(path, strict = FALSE) {
+  if (!length(path) || !grepl("\\.h5ad$", path, ignore.case = TRUE) || !file.exists(path)) return(character(0))
+  if (!requireNamespace("hdf5r", quietly = TRUE)) {
+    if (strict) stop("reading .h5ad needs the hdf5r package: install.packages(\"hdf5r\")", call. = FALSE)
+    return(character(0))
+  }
   tryCatch({
     f <- hdf5r::H5File$new(path, mode = "r"); on.exit(f$close_all(), add = TRUE)
     if (h5_has(f, "uns/spatial")) names(f[["uns/spatial"]]) else character(0)
-  }, error = function(e) character(0))
+  }, error = function(e) {
+    if (strict) stop("couldn't open ", basename(path), " as an .h5ad (HDF5) file: ", conditionMessage(e), call. = FALSE)
+    character(0)
+  })
 }
-is_combined_visium_h5ad <- function(path) length(h5ad_visium_libraries(path)) > 1
+is_combined_visium_h5ad <- function(path, strict = FALSE) length(h5ad_visium_libraries(path, strict)) > 1
 
 # An image stored in uns['spatial'][lib]['images'] as a [0, 1] array (height x width x 3) for png
 h5ad_image <- function(ds) {

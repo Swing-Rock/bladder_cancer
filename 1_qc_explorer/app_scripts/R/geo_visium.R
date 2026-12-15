@@ -35,6 +35,7 @@ geo_visium_groups <- function(dir, only = NULL) {
     data.frame(prefix = pre, coords = cf, counts = cnt, image = img)
   })
   out <- do.call(rbind, c(list(none), rows))
+  if (!nrow(out)) return(none)
   if (!is.null(only)) {
     o <- normalizePath(only, winslash = "/")
     keep <- apply(out[, c("coords", "counts", "image"), drop = FALSE], 1, function(x) o %in% normalizePath(x, winslash = "/"))

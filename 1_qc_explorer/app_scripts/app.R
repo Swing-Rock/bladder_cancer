@@ -877,7 +877,11 @@ server <- function(input, output, session) {
       is_dir <- nzchar(p0) && dir.exists(p0)
       targets <- if (is_file) p0 else if (identical(mode, "dataset") && is_dir)
         list.files(p0, pattern = "\\.h5ad$", full.names = TRUE, ignore.case = TRUE) else character(0)
-      targets <- Filter(is_combined_visium_h5ad, targets)
+      if (is_file && grepl("\\.h5ad\\.gz$", p0, ignore.case = TRUE)) {
+        fail(simpleError(sprintf("%s is gzipped: unzip it to .h5ad first, then pick the .h5ad", basename(p0))), "Loading"); return()
+      }
+      targets <- tryCatch(Filter(function(f) is_combined_visium_h5ad(f, strict = is_file), targets), error = function(e) e)
+      if (inherits(targets, "error")) { fail(targets, sprintf("Reading %s", basename(p0))); return() }
       for (f in targets) {
         sp <- tryCatch(withProgress(message = sprintf("Splitting %s into sections", basename(f)), value = 0.05,
                                     split_visium_h5ad(f, progress = function(k, n, nm) setProgress(k / (n + 1), detail = nm))),
@@ -889,7 +893,9 @@ server <- function(input, output, session) {
                                  paste0("(", basename(sp$sheet), ")"), sp$dataset), type = "message", duration = 12)
         if (is_file) { split_sheet <- sp$sheet; split_out <- file.path(dirname(dirname(sp$sheet)), "qc_output") }
       }
-      geo_dir <- if (is_file && !length(targets)) dirname(p0) else if (is_dir) p0 else ""
+      # A picked file goes to the GEO converter only if it can be one of a sample's loose files
+      geo_file <- is_file && grepl("\\.(csv|tsv|txt|tiff?|png|jpe?g)(\\.gz)?$", p0, ignore.case = TRUE)
+      geo_dir <- if (geo_file && !length(targets)) dirname(p0) else if (is_dir) p0 else ""
       if (nzchar(geo_dir)) {
         gv <- tryCatch(withProgress(message = "Converting GEO Visium files into Space Ranger folders", value = 0.05,
                                     convert_geo_visium_folder(geo_dir, only = if (is_file) p0,
