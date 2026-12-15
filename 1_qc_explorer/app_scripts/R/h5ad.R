@@ -49,8 +49,15 @@ h5ad_column <- function(grp, name) {
   v <- node[]
   cats <- h5_attr(node, "categories")                        # old-style categoricals
   if (!is.null(cats)) {
-    lev <- tryCatch(grp$file[["/"]][[sub("^/", "", cats)]][], error = function(e) NULL)   # reference into uns/__categories
-    if (!is.null(lev)) v <- as.character(lev[as.integer(v) + 1L])
+    # the labels live in <grp>/__categories/<name> (anndata < 0.7); the attribute points there as an
+    # HDF5 object reference (or, in some writers, a path string)
+    lev <- if (grp$exists("__categories") && grp[["__categories"]]$exists(name)) grp[["__categories"]][[name]][] else
+      tryCatch(if (is.character(cats)) grp$file[["/"]][[sub("^/", "", cats)]][] else cats$dereference()[[1]][],
+               error = function(e) NULL)
+    if (!is.null(lev)) {
+      codes <- as.integer(v); v <- rep(NA_character_, length(codes)); ok <- !is.na(codes) & codes >= 0
+      v[ok] <- as.character(lev[codes[ok] + 1L])
+    }
   }
   v
 }
