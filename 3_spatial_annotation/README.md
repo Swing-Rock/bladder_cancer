@@ -11,7 +11,7 @@ Both start from the same reference cells and genes, so Visium and Xenium results
 ```
 3_spatial_annotation/
 ├── environment.yml                   the cell2loc conda environment (Visium)
-├── reference/                        run ONCE by the reference maintainer (team members don't need it)
+├── reference/                        run once by shirley to build the reference datasets. not needed in annotation
 │   ├── build_reference.py            picks the reference cells/genes, builds the cell2location signatures
 │   └── build_rctd_reference.R        builds the RCTD reference from the same cells
 ├── visium_cell2location/
