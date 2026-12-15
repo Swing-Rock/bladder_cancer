@@ -79,9 +79,6 @@ Every run writes the same output layout: one QC'd Seurat object per sample, a pe
 
 Team members only need the reference files from the shared drive and their own QC'd samples; building the reference is done once by whoever maintains it. See [`3_spatial_annotation/README.md`](3_spatial_annotation/README.md). The scripts have been tested on synthetic data but not yet on the project's real spatial samples.
 
-## Data stays out of git
-
-**Never push data to this repository.** Every folder whose name starts with `_` (for example `_datasets/`, `_merged_scRNA/`) and every `datasets/` folder is ignored by git (see `.gitignore`), so keep data and results there. Only scripts, sample sheets/metadata and READMEs belong in the repository.
 
 ## Contributing
 
