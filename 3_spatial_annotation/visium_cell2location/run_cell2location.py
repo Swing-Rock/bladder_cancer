@@ -7,14 +7,15 @@ cell2location deconvolution for Visium (adapted from the lab's PDAC template)
 USAGE
 -----
     conda activate cell2loc
-    python run_cell2location.py path/to/cell2location_config.csv
+    python run_cell2location.py path/to/cell2location_config.csv path/to/bladder_reference_v1_signatures.csv
 
-(or set CONFIG_PATH below and run without an argument)
+(or set CONFIG_PATH and REFERENCE_SIGNATURES below and run without arguments)
 
 INPUT
 -----
 A config CSV with one row per Visium section. export_visium_for_cell2location.R
-writes it from a visium_qc.R output folder. Columns:
+writes it into your results folder (<results>/cell2location_config.csv) from a
+visium_qc.R output folder. Columns:
 
     sample_id             section name
     input                 the section's cell2location_input/ folder (written by
@@ -37,6 +38,10 @@ Frozen bladder reference v1 (build_reference.py in ../reference/):
 
 OUTPUTS
 -------
+<OUTPUT_ROOT> is the cell2location/ folder next to the config, i.e.
+<results>/cell2location/ (or OUTPUT_ROOT below, if set). Nothing is written
+into the QC output folder.
+
 <OUTPUT_ROOT>/summary.csv                 one row per section: EVERY parameter
                                           used, gene counts, training result,
                                           runtime and software versions
@@ -89,8 +94,8 @@ import scipy.sparse as sp
 # A path given on the command line takes precedence.
 CONFIG_PATH = Path("cell2location_config.csv")
 
-# CHANGE THIS PATH to wherever the shared frozen reference is stored
-# on the computer/HPC where you are running cell2location.
+# Where the shared frozen reference is stored on the computer/HPC running cell2location.
+# Giving the path as the 2nd command-line argument overrides this (no need to edit the script).
 REFERENCE_SIGNATURES = Path(
     "/PATH/TO/spatial_reference_v1/bladder_reference_v1_signatures.csv"
 )
@@ -1549,6 +1554,18 @@ def main():
 
     import cell2location
     import scvi
+
+    # Optional 2nd argument: the reference signatures, so the script itself needn't be edited.
+    global REFERENCE_SIGNATURES
+    if len(sys.argv) > 2:
+        REFERENCE_SIGNATURES = Path(sys.argv[2])
+    REFERENCE_SIGNATURES = REFERENCE_SIGNATURES.resolve()
+    if not REFERENCE_SIGNATURES.exists():
+        sys.exit(
+            f"Reference signature file not found: {REFERENCE_SIGNATURES}\n"
+            "Give it as the 2nd argument (or set REFERENCE_SIGNATURES at the top of this script):\n"
+            "  python run_cell2location.py <cell2location_config.csv> <bladder_reference_v1_signatures.csv>"
+        )
 
     config_path = (
         Path(sys.argv[1])

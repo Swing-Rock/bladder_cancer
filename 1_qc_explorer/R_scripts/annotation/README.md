@@ -218,7 +218,7 @@ Because labels are reused when nothing they depend on has changed (see [above](#
 
 **Resources.** On the `shared` partition, Expanse charges for whichever is larger, the CPUs or the memory (about 2 GB counts as one CPU), so 8 CPUs with 32 GB is billed like 16 CPUs. If your samples are small, lower `--mem`. If a job runs out of memory, raise `--mem` or lower `cnv_max_cells` in `PARAMS`. Samples run one after another, so `-t` must cover all of them: allow roughly an hour per ~10k-cell sample.
 
-**Samples to leave out.** `run_copykat.R` runs copyKAT on every sample it's given, even ones whose sheet says `annot_malignant_method = none`. Leave out samples with no tumour cells (e.g. sorted T cells, see `Unconventional_datasets.md` in `qc_explorer/`) by listing only the samples you want in `SAMPLES`.
+**Samples to leave out.** `run_copykat.R` runs copyKAT on every sample it's given, even ones whose sheet says `annot_malignant_method = none`. Leave out samples with no tumour cells (e.g. sorted T cells, see `Unconventional_datasets.md` in `1_qc_explorer/`) by listing only the samples you want in `SAMPLES`.
 
 ---
 
@@ -242,7 +242,7 @@ All settings are in `PARAMS` at the top of the script; the app shows the same on
 | `malignant_method` | `infercnv` | `none`, `copykat`, `infercnv` or `copykat+infercnv` (formerly `cnv_method`; the old value `both` still works). copyKAT is much slower and more memory-hungry: the app warns when it's chosen, and the log notes it. For large datasets, run it on Expanse (see [Running copyKAT on Expanse](#running-copykat-on-expanse)). |
 | `cnv_reference_types` | immune + stromal regex | Regex on the final label (`cell_label`) picking the normal reference cells. It covers the built-in marker types (T_cells, Myeloid, Fibroblasts, …) and the common reference names; check it matches your custom reference or marker type names. |
 | `cnv_score_quantile`, `cnv_cor_cutoff` | `0.95`, `0.4` | inferCNV malignant cutoffs (see above). |
-| `infercnv_gene_order` | blank | Gene positions for inferCNV (`gene  chr  start  end`). Blank = copyKAT's built-in hg38 table. Or use `hg38_gencode_v27.txt` from https://data.broadinstitute.org/Trinity/CTAT/cnv/. A relative path (e.g. `references/hg38_gencode_v27.txt`) is looked up in the folder R runs in, then in `qc_explorer/`, then in the folder holding it (`bladder cancer`), so the same value works in the script and the app; `custom_reference` works the same way. |
+| `infercnv_gene_order` | blank | Gene positions for inferCNV (`gene  chr  start  end`). Blank = copyKAT's built-in hg38 table. Or use `hg38_gencode_v27.txt` from https://data.broadinstitute.org/Trinity/CTAT/cnv/. A relative path (e.g. `references/hg38_gencode_v27.txt`) is looked up in the folder R runs in, then in `1_qc_explorer/`, then in the folder holding it (`bladder cancer`), so the same value works in the script and the app; `custom_reference` works the same way. |
 | `cnv_max_cells` | `15000` | Larger samples run CNV on a random subset (copyKAT is slow); untested cells get `not tested`. |
 | `reuse_previous` | `TRUE` | Reuse saved labels and cached malignant-cell results when the cells and settings are unchanged (see above). `FALSE` = compute everything again. |
 

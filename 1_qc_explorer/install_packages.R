@@ -1,4 +1,4 @@
-# Packages for the QC app. Run once from the qc_explorer folder:  source("install_packages.R")
+# Packages for the QC app. Run once from the 1_qc_explorer folder:  source("install_packages.R")
 # (The QC scripts' own packages are listed in R_scripts/*/README.md;
 #  this installs those too, so a fresh machine can run both.)
 cran <- c("shiny", "bslib", "shinyFiles", "Seurat", "Matrix", "ggplot2", "patchwork", "data.table", "hdf5r",

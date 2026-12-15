@@ -1,6 +1,6 @@
-# scRNA_merging: combining the scRNA-seq datasets
+# 2_scRNA_merging: combining the scRNA-seq datasets
 
-This folder takes the per-sample QC results from [QC Explorer](../qc_explorer/) for every scRNA-seq dataset and turns them into **one merged, batch-corrected and re-annotated object**:
+This folder takes the per-sample QC results from [QC Explorer](../1_qc_explorer/) for every scRNA-seq dataset and turns them into **one merged, batch-corrected and re-annotated object**:
 
 1. **Summarise** the QC and annotation results of all datasets.
 2. **Merge** all samples into one Seurat object (one gene ID system, unique cell names).
@@ -162,7 +162,7 @@ Rscript annotate_merged.R
 The earlier labels were made sample by sample. This step labels the merged object at **cluster level**, so the same rules apply to every dataset.
 
 1. **Clusters.** Louvain clustering on the Harmony dimensions (resolution 0.5, `ANNOT_RESOLUTION` to change) gives 30 clusters.
-2. **Per-cell marker scores.** These use the lab's marker list from `qc_explorer/R_scripts/annotation/annotate_cells.R`, scored the same way as there. An **Erythroid** type (HBB, HBA1/2, HBD, ALAS2, GYPA) is added, because the lab list has no red-cell type.
+2. **Per-cell marker scores.** These use the lab's marker list from `1_qc_explorer/R_scripts/annotation/annotate_cells.R`, scored the same way as there. An **Erythroid** type (HBB, HBA1/2, HBD, ALAS2, GYPA) is added, because the lab list has no red-cell type.
 3. **Per-cluster labels from two methods:**
    - the marker type the cluster expresses most;
    - **SingleR** with the Human Primary Cell Atlas (HPCA) on the cluster's pooled counts, using only genes measured in every dataset.

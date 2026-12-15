@@ -4,26 +4,29 @@
 # files that visium_qc.R saves, so this writes each QC'd section in a form
 # run_cell2location.py reads, plus the config file that drives it.
 #
-#   Rscript export_visium_for_cell2location.R <qc_output folder> [platform]
+#   Rscript export_visium_for_cell2location.R <qc_output folder> <results folder> [platform]
 #
-#   e.g. Rscript spatial_annotation/visium_cell2location/export_visium_for_cell2location.R \
-#            datasets/GSE319536/qc_output "Visium FFPE"
+#   e.g. Rscript 3_spatial_annotation/visium_cell2location/export_visium_for_cell2location.R \
+#            D:/bladder/GSE319536/qc_output D:/bladder/GSE319536/spatial_results "Visium FFPE"
 #
-# For every <dataset>/<sample>/<sample>.rds in the QC output folder it writes
-#   <dataset>/<sample>/cell2location_input/counts.h5   raw counts of the kept spots
-#                                                     (10x .h5 layout, gene symbols)
-#   <dataset>/<sample>/cell2location_input/spots.csv   spot metadata incl. pxl_row / pxl_col
+# The QC output folder is only read. For every <dataset>/<sample>/<sample>.rds in it,
+# this writes into the results folder (created if needed; any location)
+#   <results>/<dataset>/<sample>/cell2location_input/counts.h5   raw counts of the kept spots
+#                                                               (10x .h5 layout, gene symbols)
+#   <results>/<dataset>/<sample>/cell2location_input/spots.csv   spot metadata incl. pxl_row / pxl_col
 # and one row per section in
-#   <qc_output>/cell2location_config.csv
+#   <results>/cell2location_config.csv
+# run_cell2location.py then writes its results next to that config, in <results>/cell2location/.
 #
 # Rerunning adds new sections to the config and leaves the settings of sections
 # already in it as they are (edit them by hand; see the README).
 #
-# In RStudio: set QC_DIR (and PLATFORM) below and click Source.
+# In RStudio: set QC_DIR and OUT_DIR (and PLATFORM) below and click Source.
 # -----------------------------------------------------------------------------
 
-QC_DIR   <- "datasets/VISIUM_DATASET/qc_output"   # <- the visium_qc.R output folder
-PLATFORM <- "Visium"                              # <- Visium, Visium FFPE, Visium CytAssist, ...
+QC_DIR   <- "PATH/TO/qc_output"         # <- the visium_qc.R output folder (only read)
+OUT_DIR  <- "PATH/TO/spatial_results"   # <- where the results go (created if needed)
+PLATFORM <- "Visium"                    # <- a label only: Visium, Visium FFPE, Visium CytAssist, ...
 
 # Defaults written into new config rows (one value per section; edit in the CSV)
 DEFAULTS <- list(
@@ -36,9 +39,16 @@ suppressPackageStartupMessages({ library(Seurat); library(Matrix); library(hdf5r
 
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) >= 1) QC_DIR <- args[1]
-if (length(args) >= 2) PLATFORM <- args[2]
-if (!dir.exists(QC_DIR)) stop("QC output folder not found: ", QC_DIR)
+if (length(args) >= 2) OUT_DIR <- args[2]
+if (length(args) >= 3) PLATFORM <- args[3]
+usage <- "Usage: Rscript export_visium_for_cell2location.R <qc_output folder> <results folder> [platform]"
+if (length(args) == 2 && grepl("^visium", args[2], ignore.case = TRUE) && !grepl("[/\\\\]", args[2]))
+  stop("The 2nd argument is now the results folder, not the platform.\n", usage)
+if (!dir.exists(QC_DIR)) stop("QC output folder not found: ", QC_DIR, "\n", usage)
+if (startsWith(OUT_DIR, "PATH/TO")) stop("Give the results folder.\n", usage)
 QC_DIR <- normalizePath(QC_DIR, winslash = "/")
+dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
+OUT_DIR <- normalizePath(OUT_DIR, winslash = "/")
 
 say <- function(...) message(sprintf("[%s] %s", format(Sys.time(), "%H:%M:%S"), sprintf(...)))
 
@@ -91,8 +101,8 @@ rows <- list()
 for (f in rds) {
   sample  <- sub("\\.rds$", "", basename(f))
   dataset <- basename(dirname(dirname(f)))
-  out     <- file.path(dirname(f), "cell2location_input")
-  dir.create(out, showWarnings = FALSE)
+  out     <- file.path(OUT_DIR, dataset, sample, "cell2location_input")
+  dir.create(out, recursive = TRUE, showWarnings = FALSE)
 
   obj   <- readRDS(f)
   assay <- if ("Spatial" %in% names(obj@assays)) "Spatial" else DefaultAssay(obj)
@@ -114,7 +124,7 @@ for (f in rds) {
   patient <- if ("patient" %in% names(md)) as.character(md$patient[1]) else ""
   rows[[length(rows) + 1]] <- data.frame(
     sample_id = sample, dataset = dataset, patient = ifelse(is.na(patient), "", patient),
-    input = relative_to(normalizePath(out, winslash = "/"), QC_DIR),
+    input = relative_to(normalizePath(out, winslash = "/"), OUT_DIR),
     platform = PLATFORM, n_cells_per_location = DEFAULTS$n_cells_per_location,
     detection_alpha = DEFAULTS$detection_alpha, max_epochs = DEFAULTS$max_epochs,
     notes = "", stringsAsFactors = FALSE)
@@ -122,7 +132,7 @@ for (f in rds) {
 new_rows <- rbindlist(rows)
 
 # ---- config: keep existing rows (and their edited settings), add new sections ------
-cfg_file <- file.path(QC_DIR, "cell2location_config.csv")
+cfg_file <- file.path(OUT_DIR, "cell2location_config.csv")
 if (file.exists(cfg_file)) {
   old <- fread(cfg_file, colClasses = "character")
   add <- new_rows[!sample_id %in% old$sample_id]

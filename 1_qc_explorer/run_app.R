@@ -13,6 +13,6 @@ here <- local({
 })
 app_dir <- file.path(here, "app_scripts")
 if (!file.exists(file.path(app_dir, "app.R")))
-  stop("Can't find app_scripts/app.R in ", here, ". Open run_app.R from the qc_explorer folder (or setwd() there) and try again.")
+  stop("Can't find app_scripts/app.R in ", here, ". Open run_app.R from the 1_qc_explorer folder (or setwd() there) and try again.")
 options(shiny.maxRequestSize = 5 * 1024^3)
 shiny::runApp(app_dir, launch.browser = TRUE)

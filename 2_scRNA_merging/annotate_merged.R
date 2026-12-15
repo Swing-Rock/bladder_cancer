@@ -13,7 +13,7 @@
 #   1. Clusters all cells together on the Harmony dimensions (PCs 1-30): shared nearest
 #      neighbours + Louvain. Clusters therefore span patients and datasets.
 #   2. Per cell: marker-gene scores with the lab's marker list (MARKERS in
-#      qc_explorer/R_scripts/annotation/annotate_cells.R, read from that file) plus an
+#      1_qc_explorer/R_scripts/annotation/annotate_cells.R, read from that file) plus an
 #      Erythroid type (HBB, HBA1/2, HBD, ALAS2, GYPA) added here, scored
 #      exactly as there: each marker's log-expression / its 99th percentile in the
 #      sample (capped at 1), a type's score = mean over its markers; marker_pruned is
@@ -76,7 +76,7 @@ say <- function(...) {
 cat(sprintf("==== %s  annotate_merged.R  resolution=%s ====\n", Sys.time(), RES), file = log_file, append = TRUE)
 
 # ---- marker list and lineages from the lab's annotate_cells.R ------------------
-lab_script <- normalizePath(file.path(here, "..", "qc_explorer", "R_scripts", "annotation", "annotate_cells.R"),
+lab_script <- normalizePath(file.path(here, "..", "1_qc_explorer", "R_scripts", "annotation", "annotate_cells.R"),
                             mustWork = FALSE)
 if (!file.exists(lab_script)) stop("Can't find the lab's annotate_cells.R at ", lab_script)
 lab_env <- new.env()

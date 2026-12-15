@@ -10,7 +10,7 @@ output files). In the cell2loc conda environment, from this folder:
     Rscript build_rctd_reference.R
 
 Source: the merged, Harmony-integrated scRNA-seq object
-    scRNA_merging/_merged_scRNA/scRNA_merged_harmony.h5ad   (raw counts in X)
+    2_scRNA_merging/_merged_scRNA/scRNA_merged_harmony.h5ad   (raw counts in X)
 
 Steps
   1. Cells: every cell type in LABEL_KEY except EXCLUDE_LABELS, at most
@@ -28,7 +28,7 @@ Steps
      regression model (batch = sample, technical covariate = dataset), and
      the per-cell-type expression signatures.
 
-Outputs, in OUT_DIR (default scRNA_merging/_merged_scRNA/spatial_reference_v1/)
+Outputs, in OUT_DIR (default 2_scRNA_merging/_merged_scRNA/spatial_reference_v1/)
   shared
     reference_cells.csv                cells used: label, dataset, sample
     reference_cells_per_type.csv       cells per cell type and dataset
@@ -74,7 +74,7 @@ from run_cell2location import (  # noqa: E402  (same plot as the team's runs)
 # SETTINGS
 # =============================================================================
 
-MERGED_DIR = REPO / "scRNA_merging" / "_merged_scRNA"
+MERGED_DIR = REPO / "2_scRNA_merging" / "_merged_scRNA"
 H5AD = MERGED_DIR / "scRNA_merged_harmony.h5ad"
 GENE_MAPPING = MERGED_DIR / "gene_mapping.csv"
 OUT_DIR = MERGED_DIR / "spatial_reference_v1"

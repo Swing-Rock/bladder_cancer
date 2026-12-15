@@ -3,7 +3,7 @@
 # run_copykat.R — copyKAT malignant-cell calls for QC'd scRNA-seq samples, as a batch
 # job (Expanse or any Linux machine)
 #
-# Usage (from the qc_explorer folder):
+# Usage (from the 1_qc_explorer folder):
 #   Rscript R_scripts/annotation/run_copykat.R <qc output folder | its samplesheet.csv> [sample_id ...]
 #   Rscript R_scripts/annotation/run_copykat.R --prefetch
 #       checks the packages and downloads the SingleR references, then stops. Run it once on
@@ -41,7 +41,7 @@ cli <- setdiff(cli, "--prefetch")
 this_file <- local({
   f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
   if (length(f)) normalizePath(f[1], winslash = "/")
-  else normalizePath("R_scripts/annotation/run_copykat.R", winslash = "/", mustWork = FALSE)   # sourced in RStudio from qc_explorer/
+  else normalizePath("R_scripts/annotation/run_copykat.R", winslash = "/", mustWork = FALSE)   # sourced in RStudio from 1_qc_explorer/
 })
 annot_script <- Sys.getenv("ANNOTATION_SCRIPT", file.path(dirname(this_file), "annotate_cells.R"))
 if (!file.exists(annot_script)) stop("annotate_cells.R not found: ", annot_script, " (set ANNOTATION_SCRIPT to its path)")

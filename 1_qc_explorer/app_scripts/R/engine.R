@@ -10,7 +10,7 @@
 APP_DIR <- normalizePath(getwd(), winslash = "/")
 
 # Where the scripts live. Defaults assume the repo layout:
-#   qc_explorer/
+#   1_qc_explorer/
 #   ├── R_scripts/scRNA/scrna_qc.R
 #   ├── R_scripts/visium/visium_qc.R
 #   ├── R_scripts/xenium/xenium_qc.R

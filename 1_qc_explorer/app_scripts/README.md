@@ -15,20 +15,20 @@ Each script is loaded into its own environment. Only the final "Run" block (`com
 
 ## Running it
 
-Both files are in the repo root (`qc_explorer/`), one folder up from here.
+Both files are in the repo root (`1_qc_explorer/`), one folder up from here.
 
 ```r
-# once, from the qc_explorer folder
+# once, from the 1_qc_explorer folder
 source("install_packages.R")
 
-# every time: open qc_explorer/run_app.R in RStudio and click Source
+# every time: open 1_qc_explorer/run_app.R in RStudio and click Source
 # (or open app_scripts/app.R and click "Run App")
 ```
 
 It expects the repo layout below. Scripts in another location can be set with the `QCAPP_SCRIPTS_DIR` (the `R_scripts` folder) / `QCAPP_SCRNA_SCRIPT` / `QCAPP_VISIUM_SCRIPT` / `QCAPP_XENIUM_SCRIPT` / `QCAPP_ANNOTATION_SCRIPT` environment variables.
 
 ```
-qc_explorer/
+1_qc_explorer/
 ├── R_scripts/          the QC and annotation scripts (the app only reads these)
 │   ├── scRNA/   visium/   xenium/   annotation/
 └── app_scripts/        this app

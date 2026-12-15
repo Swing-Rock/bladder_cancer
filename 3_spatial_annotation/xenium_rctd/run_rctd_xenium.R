@@ -3,27 +3,30 @@
 # Cell-type labels for Xenium cells with RCTD (spacexr) in doublet mode, using
 # the frozen bladder scRNA-seq reference (v1).
 #
-#   Rscript run_rctd_xenium.R <xenium_qc output folder> <bladder_reference_v1_rctd.rds>
+#   Rscript run_rctd_xenium.R <xenium_qc output folder> <bladder_reference_v1_rctd.rds> <results folder>
 #
-#   e.g. Rscript spatial_annotation/xenium_rctd/run_rctd_xenium.R \
-#            datasets/DUTRENEO/qc_output /shared/spatial_reference_v1/bladder_reference_v1_rctd.rds
+#   e.g. Rscript 3_spatial_annotation/xenium_rctd/run_rctd_xenium.R \
+#            D:/bladder/DUTRENEO/qc_output /shared/spatial_reference_v1/bladder_reference_v1_rctd.rds \
+#            D:/bladder/DUTRENEO/spatial_results
 #
-# In RStudio: set QC_DIR and REFERENCE_RDS below and click Source.
+# In RStudio: set QC_DIR, REFERENCE_RDS and OUT_DIR below and click Source.
 #
 # Why doublet mode: a Xenium cell outline often picks up transcripts from its
 # neighbour. Doublet mode lets RCTD call a cell one type ("singlet") or a mix of
 # two ("doublet"), instead of forcing a single label onto a mixed cell.
 #
-# For every <dataset>/<sample>/<sample>.rds (from xenium_qc.R) it writes
-#   <dataset>/<sample>/rctd/<sample>_rctd.csv     one row per cell: label, class, weights
-#   <dataset>/<sample>/rctd/<sample>_rctd_results.rds  spacexr results (for re-use)
-#   <dataset>/<sample>/rctd/01_cell_type_maps.png  where each cell type sits
-#   <dataset>/<sample>/rctd/02_cell_types.png      cells per type and per RCTD class
-# adds rctd_* columns to the cells' metadata in <sample>.rds (ADD_TO_RDS), and
-#   <qc_output>/rctd_summary.csv                   one row per sample: EVERY setting
+# The QC output folder is only read. For every <dataset>/<sample>/<sample>.rds in it
+# (from xenium_qc.R) this writes into the results folder (created if needed; any location)
+#   <results>/<dataset>/<sample>/rctd/<sample>_rctd.csv     one row per cell: label, class, weights
+#   <results>/<dataset>/<sample>/rctd/<sample>_rctd_results.rds  spacexr results (for re-use)
+#   <results>/<dataset>/<sample>/rctd/<sample>_with_rctd.rds  copy of the QC'd object with rctd_*
+#                                                  columns added (ADD_TO_RDS)
+#   <results>/<dataset>/<sample>/rctd/01_cell_type_maps.png  where each cell type sits
+#   <results>/<dataset>/<sample>/rctd/02_cell_types.png      cells per type and per RCTD class
+#   <results>/rctd_summary.csv                     one row per sample: EVERY setting
 #                                                  used, genes, cells per class/type,
 #                                                  runtime, versions
-#   <qc_output>/rctd_log.txt
+#   <results>/rctd_log.txt
 #
 # Labels (rctd_cell_type)
 #   singlet, doublet_certain, doublet_uncertain -> first_type (the main type)
@@ -31,8 +34,9 @@
 #   too few counts to score (UMI_min, counts_MIN) -> "Not scored"
 # -----------------------------------------------------------------------------
 
-QC_DIR        <- "datasets/XENIUM_DATASET/qc_output"                         # <- xenium_qc.R output folder
-REFERENCE_RDS <- "/PATH/TO/spatial_reference_v1/bladder_reference_v1_rctd.rds" # <- shared frozen reference
+QC_DIR        <- "PATH/TO/qc_output"                                         # <- xenium_qc.R output folder (only read)
+REFERENCE_RDS <- "PATH/TO/spatial_reference_v1/bladder_reference_v1_rctd.rds"  # <- shared frozen reference
+OUT_DIR       <- "PATH/TO/spatial_results"                                   # <- where the results go (created if needed)
 
 PARAMS <- list(
   doublet_mode      = "doublet",
@@ -48,7 +52,7 @@ PARAMS <- list(
   min_shared_genes  = 50      # stop if the panel shares fewer genes with the reference
 )
 N_CORES    <- max(1, parallel::detectCores() - 2)
-ADD_TO_RDS <- TRUE     # add rctd_* columns to each <sample>.rds
+ADD_TO_RDS <- TRUE     # also save a copy of each <sample>.rds with rctd_* columns (as large as the QC .rds)
 OVERWRITE  <- FALSE    # TRUE = rerun samples that already have rctd/<sample>_rctd.csv
 REFERENCE_VERSION <- "bladder_reference_v1"
 
@@ -59,12 +63,17 @@ suppressPackageStartupMessages({
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) >= 1) QC_DIR <- args[1]
 if (length(args) >= 2) REFERENCE_RDS <- args[2]
-if (!dir.exists(QC_DIR)) stop("QC output folder not found: ", QC_DIR)
-if (!file.exists(REFERENCE_RDS)) stop("Reference not found: ", REFERENCE_RDS)
+if (length(args) >= 3) OUT_DIR <- args[3]
+usage <- "Usage: Rscript run_rctd_xenium.R <qc_output folder> <bladder_reference_v1_rctd.rds> <results folder>"
+if (!dir.exists(QC_DIR)) stop("QC output folder not found: ", QC_DIR, "\n", usage)
+if (!file.exists(REFERENCE_RDS)) stop("Reference not found: ", REFERENCE_RDS, "\n", usage)
+if (startsWith(OUT_DIR, "PATH/TO")) stop("Give the results folder (3rd argument).\n", usage)
 QC_DIR <- normalizePath(QC_DIR, winslash = "/")
 REFERENCE_RDS <- normalizePath(REFERENCE_RDS, winslash = "/")
+dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
+OUT_DIR <- normalizePath(OUT_DIR, winslash = "/")
 
-log_file <- file.path(QC_DIR, "rctd_log.txt")
+log_file <- file.path(OUT_DIR, "rctd_log.txt")
 say <- function(...) {
   line <- sprintf("[%s] %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), sprintf(...))
   message(line)
@@ -106,7 +115,7 @@ rds <- list.files(QC_DIR, pattern = "\\.rds$", recursive = TRUE, full.names = TR
 rds <- rds[basename(dirname(rds)) == sub("\\.rds$", "", basename(rds))]
 rds <- rds[dirname(dirname(dirname(rds))) == QC_DIR]
 if (!length(rds)) stop("No <dataset>/<sample>/<sample>.rds files found in ", QC_DIR)
-say("%d sample(s) in %s; %d cores", length(rds), QC_DIR, N_CORES)
+say("%d sample(s) in %s; results to %s; %d cores", length(rds), QC_DIR, OUT_DIR, N_CORES)
 
 cell_xy <- function(obj) {
   md <- obj[[]]
@@ -163,10 +172,10 @@ plot_counts <- function(tab, file, sample_id) {
 run_sample <- function(f) {
   sample  <- sub("\\.rds$", "", basename(f))
   dataset <- basename(dirname(dirname(f)))
-  out     <- file.path(dirname(f), "rctd")
+  out     <- file.path(OUT_DIR, dataset, sample, "rctd")
   res_csv <- file.path(out, paste0(sample, "_rctd.csv"))
   if (file.exists(res_csv) && !OVERWRITE) { say("[%s] already done (OVERWRITE = FALSE); skipped", sample); return(NULL) }
-  dir.create(out, showWarnings = FALSE)
+  dir.create(out, recursive = TRUE, showWarnings = FALSE)
   t0 <- Sys.time()
 
   obj   <- readRDS(f)
@@ -226,7 +235,7 @@ run_sample <- function(f) {
                                 rctd_weight_first, rctd_weight_second)])
     rownames(md) <- tab$cell
     obj <- AddMetaData(obj, md[Cells(obj), ])
-    saveRDS(obj, f)
+    saveRDS(obj, file.path(out, paste0(sample, "_with_rctd.rds")))
   }
 
   minutes <- round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1)
@@ -261,7 +270,7 @@ for (f in rds) {
   if (!is.null(r)) rows[[length(rows) + 1]] <- r
 }
 
-summary_file <- file.path(QC_DIR, "rctd_summary.csv")
+summary_file <- file.path(OUT_DIR, "rctd_summary.csv")
 if (length(rows)) {
   new <- rbindlist(rows, fill = TRUE)
   if (file.exists(summary_file)) {               # keep earlier samples' rows

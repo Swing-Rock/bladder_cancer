@@ -11,7 +11,7 @@ Quality control for **scRNA-seq**, **Visium** and **Xenium** data. It has two pa
 ## What's here
 
 ```
-qc_explorer/
+1_qc_explorer/
 ├── run_app.R                 starts the QC app
 ├── install_packages.R        installs the app's and the scripts' packages (run once)
 ├── app_scripts/              the QC app (Shiny)

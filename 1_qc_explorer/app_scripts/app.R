@@ -2,7 +2,7 @@
 # (R_scripts/: scRNA/scrna_qc.R, visium/visium_qc.R, xenium/xenium_qc.R, annotation/annotate_cells.R).
 #
 # Run it from RStudio (open this file, click "Run App"), or open ../run_app.R and click Source, or:
-#   Rscript run_app.R   (from the qc_explorer folder)
+#   Rscript run_app.R   (from the 1_qc_explorer folder)
 #
 # Files in R/ are loaded automatically by Shiny before this file.
 

@@ -6,7 +6,7 @@
 #
 #   Rscript build_rctd_reference.R [reference folder]
 #
-# Default folder: scRNA_merging/_merged_scRNA/spatial_reference_v1/
+# Default folder: 2_scRNA_merging/_merged_scRNA/spatial_reference_v1/
 #
 # Reads   rctd_reference_counts.h5   raw counts of the reference cells (gene symbols;
 #                                    unmeasured and mitochondrial genes already removed)
@@ -26,7 +26,7 @@ file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
 here <- if (length(file_arg)) dirname(normalizePath(sub("^--file=", "", file_arg))) else getwd()
 args <- commandArgs(trailingOnly = TRUE)
 ref_dir <- if (length(args)) args[1] else
-  file.path(here, "..", "..", "scRNA_merging", "_merged_scRNA", "spatial_reference_v1")
+  file.path(here, "..", "..", "2_scRNA_merging", "_merged_scRNA", "spatial_reference_v1")
 ref_dir <- normalizePath(ref_dir, winslash = "/", mustWork = TRUE)
 say <- function(...) message(sprintf("[%s] %s", format(Sys.time(), "%H:%M:%S"), sprintf(...)))
 t0 <- Sys.time()

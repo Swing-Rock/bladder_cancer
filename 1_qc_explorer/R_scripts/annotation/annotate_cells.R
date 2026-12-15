@@ -202,10 +202,10 @@ malignant_methods <- function(params) {
 if (!exists("%||%")) `%||%` <- function(a, b) if (is.null(a)) b else a
 
 # File paths in PARAMS (custom_reference, infercnv_gene_order) can be absolute or relative. A
-# relative path is looked up in the folder R is running in, then in qc_explorer/, then in the
+# relative path is looked up in the folder R is running in, then in 1_qc_explorer/, then in the
 # folder that holds it ("bladder cancer", where bladder cancer.Rproj is). So one setting works
 # both for this script, run from the project folder, and for the QC app, which runs from
-# qc_explorer/app_scripts.
+# 1_qc_explorer/app_scripts.
 path_roots <- function() {
   sp <- get0(".script_path", inherits = TRUE)   # set by the QC app when it loads this file
   qc <- if (!is.null(sp)) normalizePath(file.path(dirname(sp), "..", ".."), winslash = "/", mustWork = FALSE)
@@ -1224,7 +1224,7 @@ main <- function(input = INPUT, params = PARAMS) {
 ## =============================================================================
 ## Run
 ## =============================================================================
-# Where this file is (Rscript), so relative paths in PARAMS can also be found next to qc_explorer/
+# Where this file is (Rscript), so relative paths in PARAMS can also be found next to 1_qc_explorer/
 .script_path <- local({ f <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
                         if (length(f)) normalizePath(f[1], winslash = "/") })
 args <- commandArgs(trailingOnly = TRUE)
