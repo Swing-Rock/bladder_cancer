@@ -7,7 +7,6 @@ This folder labels cell types in the project's spatial data using one shared bla
 
 Both start from the same reference cells and genes, so Visium and Xenium results can be compared.
 
-> **Work in progress.** Scripts and defaults may still change. The scripts have been tested on synthetic data built from held-out scRNA-seq cells, but not yet on the project's real Visium or Xenium samples.
 
 ```
 3_spatial_annotation/
