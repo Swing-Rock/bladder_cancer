@@ -1,4 +1,4 @@
-# qc_results_scRNA: combining the scRNA-seq datasets
+# scRNA_merging: combining the scRNA-seq datasets
 
 This folder takes the per-sample QC results from [QC Explorer](../qc_explorer/) for every scRNA-seq dataset and turns them into **one merged, batch-corrected and re-annotated object**:
 
@@ -31,6 +31,7 @@ Datasets in `_datasets/`:
 | GSE135337 | 8 | 39,969 | yes | BC1–BC7 and BCN |
 | GSE149652 | 22 | 27,288 | yes | sorted CD4⁺ / CD8⁺ T cells from bladder tumours (anti-PD-L1 cohort); **no TCR or antibody genes measured** |
 | GSE190888 | 4 | 14,818 | yes | P1 (+ relapse), P2, P3 (cystitis glandularis) |
+| GSE130001 | 2 | 3,665 | yes | 2 muscle-invasive tumours, CD45⁻ (non-immune) cells only; QC output copied straight into the dataset folder (no `qc_output/` level) |
 | GSE145281 | 4 | 22,337 | **no** | renal tumour samples per GEO (lab sheet says PBMC); left out of the merge |
 
 `samples_metadata.csv` was built from these sources:
@@ -50,11 +51,12 @@ Datasets in `_datasets/`:
   - treatment: atezolizumab, chemotherapy or none.
 
   GEO has no age, sex or stage for it.
+- **GSE130001:** from GEO ("Single cell RNA-seq profiling of two bladder cancer specimen"): two muscle-invasive bladder cancers, CD45-negative cells, studied for the stromal compartment. GEO gives no age, sex or grade.
 - **GSE145281:** GEO lists `Tumor1`–`Tumor4` (GSM4317767–70) as **renal tumour** samples from donor1–4, with sex. They are not PBMCs, whatever the lab spreadsheet says. The dataset isn't merged.
 
 Empty fields are unknown. Grade is known only for dryad and GSE190888, and stage for dryad, GSE135337 and GSE222315.
 
-The merged object has **317,729 cells from 69 samples and 39 patients**: dryad 146,430, GSE222315 89,224, GSE135337 39,969, GSE149652 27,288 and GSE190888 14,818.
+The merged object has **321,394 cells from 71 samples and 41 patients**: dryad 146,430, GSE222315 89,224, GSE135337 39,969, GSE149652 27,288, GSE190888 14,818 and GSE130001 3,665.
 
 ## Requirements
 

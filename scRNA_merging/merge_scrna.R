@@ -19,7 +19,8 @@
 #
 # What it does
 #   * Input: the QC result of each sample (cells that passed QC, raw counts).
-#       new layout: <dataset>/qc_output/<DS>/<sample>/<sample>.rds
+#       new layout: <dataset>/qc_output/<DS>/<sample>/<sample>.rds, or the QC output copied
+#                   straight into the dataset folder: <dataset>/summary.csv + <dataset>/<sample>/<sample>.rds
 #       old layout: <dataset>/qc output*/<sample>/<sample>_qc.rds
 #     Datasets in USE_ANNOTATION (default GSE222315) are read from their annotation
 #     objects instead, annotations/<sample>/<sample>.rds, with every annotated cell.
@@ -105,7 +106,10 @@ for (ds_dir in list.dirs(data_root, recursive = FALSE)) {
   ds <- basename(ds_dir)
   if (grepl("^[_.]", ds)) next
   if (ds %in% EXCLUDE) { say("Excluding dataset ", ds, " (MERGE_EXCLUDE)"); next }
-  new_sum <- file.path(ds_dir, "qc_output", "summary.csv")
+  # new layout: the QC output folder is <dataset>/qc_output/, or the dataset folder itself
+  # when the QC output was copied in directly (summary.csv next to the sample folders)
+  qc_root <- if (file.exists(file.path(ds_dir, "qc_output", "summary.csv"))) file.path(ds_dir, "qc_output") else ds_dir
+  new_sum <- file.path(qc_root, "summary.csv")
   qc_dirs <- list.dirs(ds_dir, recursive = FALSE)
   qc_dirs <- qc_dirs[grepl("^qc.?outputs?( |$)", basename(qc_dirs), ignore.case = TRUE) &
                        file.exists(file.path(qc_dirs, "all_samples_summary.csv"))]
@@ -113,7 +117,7 @@ for (ds_dir in list.dirs(data_root, recursive = FALSE)) {
   if (!is.null(s) && "cells_kept" %in% names(s)) {                       # new layout
     for (i in seq_len(nrow(s))) {
       sid <- s$sample_id[i]
-      hit <- list.files(file.path(ds_dir, "qc_output"), pattern = paste0("^", sid, "\\.rds$"),
+      hit <- list.files(qc_root, pattern = paste0("^", sid, "\\.rds$"),
                         recursive = TRUE, full.names = TRUE)
       hit <- hit[!grepl("working_files", hit)]
       manifest[[length(manifest) + 1]] <- data.table(

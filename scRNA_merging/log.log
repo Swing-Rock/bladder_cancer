@@ -1,0 +1,208 @@
+==== 2026-12-14 13:44:44 merge_scrna.R
+Warning messages:
+1: package 'BPCells' was built under R version 4.5.3 
+2: package 'sp' was built under R version 4.5.3 
+3: package 'S4Vectors' was built under R version 4.5.3 
+4: package 'harmony' was built under R version 4.5.3 
+[13:45:09] Excluding dataset GSE145281 (MERGE_EXCLUDE)
+[13:45:11] Excluding 4 samples (MERGE_EXCLUDE_SAMPLES): dryad/PBMC01, dryad/PBMC02, dryad/PBMC03, dryad/PBMC05
+[13:45:11] 71 samples from 6 datasets: dryad (22), GSE130001 (2), GSE135337 (8), GSE149652 (22), GSE190888 (4), GSE222315 (13)
+[13:45:11] Loading gene annotation (org.Hs.eg.db)
+[13:46:42] [1/71] dryad/LymphNode05: 5450 cells, 18665 features -> 18614 genes (QC object)
+[13:46:47] [2/71] dryad/LymphNode06: 5133 cells, 18287 features -> 18241 genes (QC object)
+[13:46:55] [3/71] dryad/LymphNode09: 7362 cells, 17895 features -> 17853 genes (QC object)
+[13:47:11] [4/71] dryad/Normal05: 7884 cells, 22013 features -> 21946 genes (QC object)
+[13:47:21] [5/71] dryad/Normal06: 5650 cells, 20854 features -> 20795 genes (QC object)
+[13:47:29] [6/71] dryad/Normal08: 4528 cells, 20350 features -> 20295 genes (QC object)
+[13:47:41] [7/71] dryad/Normal09: 5380 cells, 20963 features -> 20906 genes (QC object)
+[13:47:50] [8/71] dryad/Normal10: 10320 cells, 18545 features -> 18496 genes (QC object)
+[13:47:52] [9/71] dryad/Normal11: 427 cells, 15062 features -> 15035 genes (QC object)
+[13:48:00] [10/71] dryad/Normal12: 6560 cells, 19129 features -> 19077 genes (QC object)
+[13:48:10] [11/71] dryad/Normal2: 4504 cells, 20952 features -> 20892 genes (QC object)
+[13:48:25] [12/71] dryad/Normal3: 8211 cells, 22023 features -> 21958 genes (QC object)
+[13:48:35] [13/71] dryad/Tumor01: 7281 cells, 21310 features -> 21251 genes (QC object)
+[13:48:49] [14/71] dryad/Tumor02_site1: 7382 cells, 21982 features -> 21916 genes (QC object)
+[13:49:04] [15/71] dryad/Tumor02_site2: 7524 cells, 22468 features -> 22400 genes (QC object)
+[13:49:20] [16/71] dryad/Tumor03_site1: 9816 cells, 21566 features -> 21497 genes (QC object)
+[13:49:33] [17/71] dryad/Tumor03_site2: 8035 cells, 22105 features -> 22035 genes (QC object)
+[13:49:42] [18/71] dryad/Tumor04: 7213 cells, 21631 features -> 21568 genes (QC object)
+[13:49:55] [19/71] dryad/Tumor05: 6669 cells, 21760 features -> 21694 genes (QC object)
+[13:50:10] [20/71] dryad/Tumor06: 8828 cells, 22180 features -> 22116 genes (QC object)
+[13:50:18] [21/71] dryad/Tumor07: 5043 cells, 21547 features -> 21482 genes (QC object)
+[13:50:34] [22/71] dryad/Tumor09: 7230 cells, 21392 features -> 21334 genes (QC object)
+[13:50:36] [23/71] GSE130001/GSM3729179: 516 cells, 15835 features -> 15795 genes (QC object)
+[13:50:41] [24/71] GSE130001/GSM3729178: 3149 cells, 17946 features -> 17882 genes (QC object)
+[13:50:47] [25/71] GSE135337/GSM4006644_BC1: 2995 cells, 18884 features -> 18835 genes (QC object)
+[13:50:54] [26/71] GSE135337/GSM4006645_BC2: 4651 cells, 18014 features -> 17974 genes (QC object)
+[13:50:58] [27/71] GSE135337/GSM4006646_BC3: 2925 cells, 17683 features -> 17647 genes (QC object)
+[13:51:02] [28/71] GSE135337/GSM4006647_BC4: 4902 cells, 15568 features -> 15539 genes (QC object)
+[13:51:11] [29/71] GSE135337/GSM4006648_BC5: 7875 cells, 16775 features -> 16747 genes (QC object)
+[13:51:18] [30/71] GSE135337/GSM4751267_BC6: 5796 cells, 16650 features -> 16610 genes (QC object)
+[13:51:23] [31/71] GSE135337/GSM4751268_BC7: 5251 cells, 16595 features -> 16558 genes (QC object)
+[13:51:28] [32/71] GSE135337/GSM5329919_BCN: 5574 cells, 17226 features -> 17187 genes (QC object)
+[13:51:30] [33/71] GSE149652/GSM4506643: 1929 cells, 12061 features -> 12041 genes (QC object)
+[13:51:32] [34/71] GSE149652/GSM4506644: 1039 cells, 11025 features -> 11008 genes (QC object)
+[13:51:34] [35/71] GSE149652/GSM4506645: 2308 cells, 10946 features -> 10931 genes (QC object)
+[13:51:36] [36/71] GSE149652/GSM4506646: 374 cells, 7651 features -> 7642 genes (QC object)
+[13:51:37] [37/71] GSE149652/GSM4506647: 555 cells, 8788 features -> 8776 genes (QC object)
+[13:51:40] [38/71] GSE149652/GSM4506648: 3204 cells, 11383 features -> 11364 genes (QC object)
+[13:51:41] [39/71] GSE149652/GSM4506649: 544 cells, 7896 features -> 7887 genes (QC object)
+[13:51:43] [40/71] GSE149652/GSM4506650: 1152 cells, 9818 features -> 9805 genes (QC object)
+[13:51:45] [41/71] GSE149652/GSM4506651: 3248 cells, 11033 features -> 11015 genes (QC object)
+[13:51:46] [42/71] GSE149652/GSM4506652: 276 cells, 6707 features -> 6700 genes (QC object)
+[13:51:48] [43/71] GSE149652/GSM4506653: 794 cells, 8787 features -> 8776 genes (QC object)
+[13:51:50] [44/71] GSE149652/GSM4506654: 1292 cells, 10622 features -> 10607 genes (QC object)
+[13:51:52] [45/71] GSE149652/GSM4506655: 870 cells, 9735 features -> 9724 genes (QC object)
+[13:51:54] [46/71] GSE149652/GSM4506656: 1658 cells, 10333 features -> 10319 genes (QC object)
+[13:51:55] [47/71] GSE149652/GSM4506657: 357 cells, 7818 features -> 7812 genes (QC object)
+[13:51:57] [48/71] GSE149652/GSM4506658: 2831 cells, 11471 features -> 11455 genes (QC object)
+[13:51:59] [49/71] GSE149652/GSM4506659: 118 cells, 4586 features -> 4584 genes (QC object)
+[13:52:01] [50/71] GSE149652/GSM4506660: 1451 cells, 10519 features -> 10509 genes (QC object)
+[13:52:02] [51/71] GSE149652/GSM4506661: 836 cells, 8668 features -> 8657 genes (QC object)
+[13:52:03] [52/71] GSE149652/GSM4506662: 218 cells, 5180 features -> 5175 genes (QC object)
+[13:52:05] [53/71] GSE149652/GSM4506663: 1059 cells, 9222 features -> 9210 genes (QC object)
+[13:52:08] [54/71] GSE149652/GSM4506664: 1175 cells, 9276 features -> 9264 genes (QC object)
+[13:52:15] [55/71] GSE190888/GSM5733425_LHBC0803: 4612 cells, 23960 features -> 23926 genes (QC object)
+[13:52:19] [56/71] GSE190888/GSM5733426_LHBC0911: 3895 cells, 22355 features -> 22320 genes (QC object)
+[13:52:26] [57/71] GSE190888/GSM5733427_LHBC0917: 4591 cells, 25341 features -> 25301 genes (QC object)
+[13:52:28] [58/71] GSE190888/GSM5733428_LH0826: 1720 cells, 18676 features -> 18658 genes (QC object)
+[13:52:42] [59/71] GSE222315/GSM6919778_p1_BCa: 9045 cells, 22703 features -> 22636 genes (annotation object)
+[13:52:48] [60/71] GSE222315/GSM6919779_p2_NAT: 9114 cells, 19671 features -> 19624 genes (annotation object)
+[13:53:05] [61/71] GSE222315/GSM6919780_p2_BCa: 13559 cells, 20266 features -> 20210 genes (annotation object)
+[13:53:08] [62/71] GSE222315/GSM6919781_p3_NAT: 1034 cells, 15445 features -> 15416 genes (annotation object)
+[13:53:14] [63/71] GSE222315/GSM6919782_p3_BCa: 8393 cells, 20513 features -> 20459 genes (annotation object)
+[13:53:21] [64/71] GSE222315/GSM6919783_p4_NAT: 6576 cells, 21461 features -> 21405 genes (annotation object)
+[13:53:29] [65/71] GSE222315/GSM6919784_p4_BCa: 5915 cells, 21379 features -> 21320 genes (annotation object)
+[13:53:34] [66/71] GSE222315/GSM6919785_p5_NAT: 5701 cells, 19144 features -> 19095 genes (annotation object)
+[13:53:43] [67/71] GSE222315/GSM6919786_p5_BCa: 6966 cells, 21714 features -> 21654 genes (annotation object)
+[13:53:54] [68/71] GSE222315/GSM7898117_p6_BCa: 5134 cells, 24416 features -> 24342 genes (annotation object)
+[13:54:01] [69/71] GSE222315/GSM7898118_p7_BCa: 5595 cells, 23910 features -> 23831 genes (annotation object)
+[13:54:11] [70/71] GSE222315/GSM7898119_p8_BCa: 6381 cells, 24018 features -> 23942 genes (annotation object)
+[13:54:23] [71/71] GSE222315/GSM7898120_p9_BCa: 5811 cells, 26487 features -> 26395 genes (annotation object)
+[13:54:31] Combining 71 samples: 321394 cells x 49087 genes (11696 measured in every dataset)
+[13:55:34] Gene name mapping (features per dataset):
+Key: <how>
+                           how GSE130001 GSE135337 GSE149652 GSE190888
+                        <char>     <int>     <int>     <int>     <int>
+                    Ensembl ID         0         0         0         0
+                current symbol     14336     16282     11312     19236
+ duplicate copy (.N) of symbol        29         7         0         0
+   old alias -> current symbol      1197      1062       922       459
+          unmapped (kept name)      3168      4466      1503      8988
+ GSE222315 dryad
+     <int> <int>
+      8686     0
+     20363 18964
+        25    18
+       377   724
+      1105  6746
+[13:55:34] Building Seurat object
+[13:56:20] Selecting variable genes
+[13:56:32] PCA on 2000 variable genes
+Warning: Matrix compression performs poorly with non-integers.
+â€¢ Consider calling convert_matrix_type if a compressed integer matrix is intended.
+This message is displayed once every 8 hours.
+[13:59:45] UMAP: unintegrated
+[14:06:46] Harmony on PCs 1-30, batch = patient_uid (41 groups)
+[14:11:44] UMAP: harmony
+[14:14:31] Plotting
+UMAP plots written to C:/ongkeko lab works/bladder cancer/scRNA_merging/_merged_scRNA (point size 3)
+PCA variance plot written to C:/ongkeko lab works/bladder cancer/scRNA_merging/_merged_scRNA (PCs 1-30: 26.1%, all 50: 29.1%)
+[14:14:46] Saving
+[14:15:09] Done: 321,394 cells x 49,087 genes from 71 samples / 6 datasets -> C:/ongkeko lab works/bladder cancer/scRNA_merging/_merged_scRNA
+==== 2026-12-14 14:15:10 annotate_merged.R
+Warning messages:
+1: package 'sp' was built under R version 4.5.3 
+2: package 'BPCells' was built under R version 4.5.3 
+3: package 'S4Vectors' was built under R version 4.5.3 
+[14:15:22] Marker list from C:\ongkeko lab works\bladder cancer\qc_explorer\R_scripts\annotation\annotate_cells.R + Erythroid: Epithelial, T_cells, NK_cells, B_cells, Plasma_cells, Myeloid, Mast_cells, Fibroblasts, Endothelial, Smooth_muscle_pericytes, Erythroid
+[14:15:22] Loading C:/ongkeko lab works/bladder cancer/scRNA_merging/_merged_scRNA/scRNA_merged_harmony.rds
+[14:15:29] Clustering 321,394 cells on Harmony dims 1-30 (Louvain, resolution 0.5)
+[14:20:36] 33 clusters
+Warning message:
+package 'future' was built under R version 4.5.3 
+[14:20:36] Marker scores per cell
+[14:21:03] Cluster labels: markers
+[14:21:03] Cluster labels: SingleR (HPCA) on pooled counts
+[14:21:07] SingleR: 10566 genes shared with HPCA
+[14:21:08] Cluster agreement: agree 24, disagree 4, markers only 5
+[14:21:08] Comparing with the earlier labels
+[14:21:10] Earlier lineage = new cell_type for 84.9% of cells with an earlier label
+[14:21:18] Saving
+Found more than one class "package_version" in cache; using the first, from namespace 'SeuratObject'
+Also defined by 'alabaster.base'
+Found more than one class "package_version" in cache; using the first, from namespace 'SeuratObject'
+Also defined by 'alabaster.base'
+[14:21:41] Done. New labels in the object and cell_metadata.csv; plots and tables in C:/ongkeko lab works/bladder cancer/scRNA_merging/_merged_scRNA/annotation. Re-run export_h5ad.R to put the labels in the .h5ad.
+==== 2026-12-14 14:21:42 refine_tnk_plasma.R
+Warning messages:
+1: package 'sp' was built under R version 4.5.3 
+2: package 'BPCells' was built under R version 4.5.3 
+3: package 'S4Vectors' was built under R version 4.5.3 
+[14:21:53] Loading C:/ongkeko lab works/bladder cancer/scRNA_merging/_merged_scRNA/scRNA_merged_harmony.rds
+[14:22:02] Plasma clusters: 6962 cells; 1571 moved to T/NK, 227 unresolved (no plasma or T/NK gene counts). By dataset moved: dryad 80, GSE149652 1399, GSE222315 92
+[14:22:02] T/NK subset: 103,150 cells (dryad 51,462, GSE130001      7, GSE135337     12, GSE149652 26,869, GSE190888     35, GSE222315 24,765)
+[14:22:04] 2000 variable genes within T/NK cells; top 30: HSPA6 CXCL13 GNLY XCL1 KLRC1 XCL2 IL10 SOX4 KLRC2 CCL3 CSF2 CCL4 G0S2 CH25H FCGR3A HSPA1B TYROBP GZMB CRTAM CCL20 TNFRSF4 AREG IFI27 GZMH NMB KLRD1 CCL3L1 VCAM1 KLF2 GEM
+[14:22:04] PCA (30 PCs)
+Warning: Matrix compression performs poorly with non-integers.
+â€¢ Consider calling convert_matrix_type if a compressed integer matrix is intended.
+This message is displayed once every 8 hours.
+           used  (Mb) gc trigger  (Mb) max used  (Mb)
+Ncells 11062482 590.9   16288655 870.0 14815041 791.3
+Vcells 74424111 567.9  113397368 865.2 91437328 697.7
+[14:22:16] Harmony on PCs 1-20, batch = patient_uid
+[14:23:09] Louvain clusters (resolution 0.6)
+Warning message:
+package 'future' was built under R version 4.5.3 
+           used  (Mb) gc trigger   (Mb)  max used  (Mb)
+Ncells 11157367 595.9   16288655  870.0  16288655 870.0
+Vcells 80199696 611.9  136156841 1038.8 113338643 864.8
+[14:24:06] 17 T/NK sub-clusters
+[14:24:06] UMAP
+[14:24:48] Genes not measured in every dataset (missing there, not zero): CD3D (no GSE130001), NCR1 (no GSE130001/GSE135337), NCAM1 (no GSE130001), SH2D1B (no GSE149652), CD40LG (no GSE130001), CD8A (no GSE130001), FOXP3 (no GSE130001), IL2RA (no GSE130001), CTLA4 (no GSE130001), PDCD1 (no GSE130001/GSE190888), FGFBP2 (no GSE130001/GSE190888), GZMK (no GSE130001/GSE190888), EOMES (no GSE130001/GSE190888), SLC4A10 (no GSE130001/GSE135337)
+[14:24:50] SingleR (HPCA T/NK fine types) per sub-cluster
+    tnk_subcluster n_cells top_dataset median_genes was_T was_NK was_plasma                 cell_subtype  lineage_rule t_minus_nk   CD4   CD8 Proliferating                   singler_fine
+            <char>   <int>      <char>        <num> <int>  <int>      <int>                       <char>        <char>      <num> <num> <num>         <num>                         <char>
+ 1:              0   21609   GSE149652        859.0 20795      0        814                 CD4 naive/CM       markers      0.414 0.120 0.063         0.004     T_cell:CD4+_central_memory
+ 2:              1   13677       dryad       2251.0 13677      0          0          CD8 tissue-resident       markers      0.633 0.011 0.530         0.031     T_cell:CD8+_Central_memory
+ 3:              2   13082   GSE149652        626.0 12792      0        290 CD8 cytotoxic + GZMK+ memory       markers      0.429 0.012 0.311         0.009     T_cell:CD8+_Central_memory
+ 4:              3   10090       dryad       1642.0 10087      0          3                     CD4 Treg       markers      0.503 0.164 0.008         0.011     T_cell:CD4+_central_memory
+ 5:              4    8758       dryad       1623.0  8758      0          0             CD8 GZMK+ memory       markers      0.551 0.026 0.439         0.021 T_cell:CD8+_effector_memory_RA
+ 6:              5    7833   GSE149652        652.0  7525      0        308                     CD4 Treg       markers      0.392 0.068 0.005         0.006     T_cell:CD4+_central_memory
+ 7:              6    6130       dryad       1846.0  6129      0          1                CD4 exhausted       markers      0.561 0.273 0.045         0.024    T_cell:CD4+_effector_memory
+ 8:              7    4728       dryad       1621.5  4724      0          4           MAIT/innate-like T       markers      0.521 0.116 0.265         0.010     T_cell:CD8+_Central_memory
+ 9:              8    3790   GSE149652        650.5  3719      0         71          CD4 tissue-resident       markers      0.459 0.131 0.035         0.008    T_cell:CD4+_effector_memory
+10:              9    2355       dryad       1180.0  2307      0         48             CD8 GZMK+ memory       markers      0.428 0.096 0.136         0.019              T_cell:CD8+_naive
+11:             10    2287       dryad       1294.0  2284      0          3                   NK CD56dim tied: SingleR      0.023 0.008 0.114         0.008                        NK_cell
+12:             11    2245       dryad       2859.0  2244      0          1            CD8 proliferating       markers      0.521 0.096 0.271         0.572             T_cell:gamma-delta
+13:             12    2176       dryad       1753.0  2175      0          1                NK CD56bright       markers     -0.290 0.006 0.029         0.018                        NK_cell
+14:             13    1853       dryad       1522.0  1849      0          4                 CD4 naive/CM       markers      0.487 0.227 0.040         0.010     T_cell:CD4+_central_memory
+15:             14    1794       dryad       2104.0  1794      0          0             CD8 GZMK+ memory       markers      0.559 0.031 0.447         0.024     T_cell:CD8+_Central_memory
+16:             15     596       dryad       1173.5   573      0         23             CD8 GZMK+ memory       markers      0.430 0.048 0.247         0.015     T_cell:CD8+_Central_memory
+17:             16     147       dryad       1338.0   147      0          0                   NK CD56dim       markers     -0.115 0.001 0.076         0.015                        NK_cell
+[14:24:53] cell_type changes (cluster level -> refined):               refined | cluster        B cells Endothelial Epithelial Fibroblasts Mast cells Myeloid NK cells Plasma cells Smooth muscle T cells Unresolved |   T cells            0           0          0           0          0       0     4606            0             0   96973          0 |   Plasma cells       0           0          0           0          0       0        4         5164             0    1567        227
+[14:24:53] T/NK subset vs earlier labels: cluster-level 90.1%, refined 94.8% agree (cells with an earlier label)
+[14:25:00] Saving
+Found more than one class "package_version" in cache; using the first, from namespace 'SeuratObject'
+Also defined by 'alabaster.base'
+Found more than one class "package_version" in cache; using the first, from namespace 'SeuratObject'
+Also defined by 'alabaster.base'
+[14:25:24] Done. Refined labels (cell_type, cell_subtype) in the object and cell_metadata.csv; plots in C:/ongkeko lab works/bladder cancer/scRNA_merging/_merged_scRNA/annotation/tnk_subclusters
+==== 2026-12-14 14:25:25 export_h5ad.R
+Warning messages:
+1: package 'sp' was built under R version 4.5.3 
+2: package 'BPCells' was built under R version 4.5.3 
+[14:25:42] Python: C:\Users\srswi/anaconda3/python.exe
+[14:25:42] Loading C:/ongkeko lab works/bladder cancer/scRNA_merging/_merged_scRNA/scRNA_merged_harmony.rds
+[14:25:48] Writing metadata
+[14:25:51] Writing counts to C:/ongkeko lab works/bladder cancer/scRNA_merging/_merged_scRNA/scRNA_merged_harmony.h5ad (321,394 cells x 49,087 genes; this is the slow part)
+[14:27:21] Adding metadata with anndata
+AnnData object with n_obs × n_vars = 321394 × 49087 backed at 'C:\\ongkeko lab works\\bladder cancer\\scRNA_merging\\_merged_scRNA\\scRNA_merged_harmony.h5ad'
+    obs: 'orig.ident', 'nCount_RNA', 'nFeature_RNA', 'orig_barcode', 'dataset', 'sample', 'patient', 'percent.mt', 'scDblFinder.score', 'decontX_contamination', 'prior_cell_label', 'prior_cell_lineage', 'prior_cnv_status', 'sample_description', 'enrichment', 'disease_stage', 'grade', 'age', 'sex', 'treatment', 'patient_uid', 'harmony_cluster', 'marker_label', 'marker_score', 'marker_delta', 'marker_pruned', 'cluster_marker_label', 'cluster_singler_label', 'cluster_singler_delta', 'cluster_label_agreement', 'cell_type', 'cell_type_detail', 'cell_type_cluster', 'cell_subtype', 'moved_from_plasma', 'tnk_subcluster', 'tnk_umap_1', 'tnk_umap_2'
+    var: 'gene_symbol', 'highly_variable', 'in_all_datasets', 'n_datasets', 'datasets'
+    uns: 'merge_info', 'pca'
+    obsm: 'X_harmony', 'X_pca', 'X_umap', 'X_umap_unintegrated'
+X: _CSRDataset  index dtype: int32  obsm: {'X_harmony': (321394, 30), 'X_pca': (321394, 50), 'X_umap': (321394, 2), 'X_umap_unintegrated': (321394, 2)}
+Harmony batch: patient_uid  dims: 1-30  excluded: GSE145281
+[14:29:02] Done: C:/ongkeko lab works/bladder cancer/scRNA_merging/_merged_scRNA/scRNA_merged_harmony.h5ad (1.73 GB)
+==== 2026-12-14 14:29:02 finished

@@ -76,3 +76,5 @@ dryad,Tumor05,P05,bladder cancer,,"NMIBC, pT1N0M0",high,74,male,treatment-naive
 dryad,Tumor06,P06,bladder cancer,,"NMIBC, pT1N0M0",high,57,male,treatment-naive
 dryad,Tumor07,P07,bladder cancer,,"MIBC, pT3aN1M0",high,51,male,treatment-naive
 dryad,Tumor09,P09,bladder cancer,,"NMIBC, pT1N0M0",low,70,female,treatment-naive
+GSE130001,GSM3729178,patient1,bladder cancer (muscle-invasive),CD45-negative cells,MIBC,,,,
+GSE130001,GSM3729179,patient2,bladder cancer (muscle-invasive),CD45-negative cells,MIBC,,,,
